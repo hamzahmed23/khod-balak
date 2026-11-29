@@ -65,6 +65,7 @@ export default {async fetch(request,env){
  if(url.pathname==='/api/status')return json({enabled:!!(env.GROQ_API_KEY&&env.RATE_LIMITER&&env.GLOBAL_LIMITER&&env.DB&&env.AI_ENABLED==='true'),provider:'Groq',model:'openai/gpt-oss-20b'});
  if(!url.pathname.startsWith('/api/')){
  const response=await env.ASSETS.fetch(request);const h=new Headers(response.headers);for(const [k,v] of Object.entries(security))h.set(k,v);h.set('Cache-Control','private, no-store');
+ if(url.pathname.startsWith('/site/'))h.set('Content-Security-Policy',security['Content-Security-Policy'].replace("style-src 'self'","style-src 'self' 'unsafe-inline'")+"; media-src 'self'; font-src 'self'");
  if(url.pathname.endsWith('.apk')){if(env.DOWNLOADS_ENABLED!=='true'||url.pathname!=='/khod-balak.apk')return new Response('Not found',{status:404,headers:security});h.set('Content-Type','application/vnd.android.package-archive');h.set('Content-Disposition','attachment; filename=khod-balak.apk');}
  return new Response(response.body,{status:response.status,headers:h});}
 

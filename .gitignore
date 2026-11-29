@@ -13,3 +13,5 @@ wrangler.jsonc
 local.properties
 build/
 .DS_Store
+
+wrangler.public.jsonc
