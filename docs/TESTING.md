@@ -1,8 +1,8 @@
 # Verification, 2026-11-29
 
-95 automated tests pass: `npm test`. Includes local rules, consent, input/body limits, output evidence validation, origin checks, fail-closed errors, private gate, release handling, quota handling, DNS/RDAP source restrictions, source redirects, size caps, malformed/local/IP URLs and public suffixes.
+96 automated tests pass: `npm test`. Includes local rules, consent, input/body limits, output evidence validation, origin checks, fail-closed errors, private gate, release handling, quota handling, DNS/RDAP source restrictions, source redirects, size caps, malformed/local/IP URLs and public suffixes.
 
-Hosted Chromium checks: fresh cross-site access-link navigation; site and APK download; four app tabs at 390/1280 widths, exactly one visible screen, no horizontal overflow or JavaScript errors; local message analysis; optional real provider inference; DNS/registration checks. Downloaded APK byte count and SHA-256 matched the signed artifact. The public v0.9.0 APK contains no access capability. Public release checks also cover anonymous access, denied old access paths and strict AI quotas with the gate disabled.
+Hosted Chromium checks: fresh cross-site access-link navigation; site and APK download; four app tabs at 390/1280 widths, exactly one visible screen, no horizontal overflow or JavaScript errors; local message analysis; optional real provider inference; DNS/registration checks. Downloaded APK byte count and SHA-256 matched the signed artifact. The public v0.9.2 APK contains no access capability. Public release checks also cover anonymous access, denied old access paths and strict AI quotas with the gate disabled.
 
 Live domain cases: example.com registered 1995-08-14; google.com registered 1997-09-15; both public DNS. A synthetic phishing-shaped hostname displayed its real base domain, HTTP warning and current NXDOMAIN. Loopback IP rejected. No live phishing target visited.
 

@@ -38,6 +38,7 @@ function json(data,status=200){return new Response(JSON.stringify(data),{status,
 async function limitedBody(request,max){if(Number(request.headers.get('content-length'))>max)throw Error('large');const reader=request.body?.getReader();if(!reader)throw Error('empty');let size=0,chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error('large');}chunks.push(value);}const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}return new TextDecoder().decode(bytes);}
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ if(env.LEGACY_HOST==='true'&&(url.pathname==='/site'||url.pathname.startsWith('/site/')))return new Response(null,{status:308,headers:{...security,Location:'https://khod-balak.haaamza639.workers.dev'+url.pathname,'Cache-Control':'no-store'}});
  if(env.PREVIEW_REQUIRED!=='true'&&url.pathname.startsWith('/access/'))return new Response('Not found',{status:404,headers:security});
  if(url.pathname==='/khod-balak-preview.apk')return new Response('Not found',{status:404,headers:security});
  if(env.PREVIEW_REQUIRED==='true'){

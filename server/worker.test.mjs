@@ -45,3 +45,5 @@ test('public AI database unavailable fails closed',async()=>assert.equal((await 
 test('public old access link never establishes a cookie',async()=>{const r=await worker.fetch(new Request('https://demo.invalid/access/old-link'),{PREVIEW_REQUIRED:'false'});assert.equal(r.status,404);assert.equal(r.headers.get('set-cookie'),null)});
 test('old APK is never served',async()=>assert.equal((await worker.fetch(new Request('https://demo.invalid/khod-balak-preview.apk'),{})).status,404));
 test('public release returns only the approved public artifact',async()=>{const r=await worker.fetch(new Request('https://demo.invalid/api/release'),{DOWNLOADS_ENABLED:'true',DB:{prepare:()=>({first:async()=>({version:'0.9.0',download_url:'/khod-balak.apk',sha256:'a'.repeat(64)})})}});const b=await r.json();assert.equal(b.available,true);assert.equal(b.status,'released');assert.equal(b.download_url,'/khod-balak.apk')});
+
+test('legacy landing redirects to renamed host',async()=>{const r=await worker.fetch(new Request('https://old.invalid/site/'),{LEGACY_HOST:'true'});assert.equal(r.status,308);assert.equal(r.headers.get('location'),'https://khod-balak.haaamza639.workers.dev/site/')});
