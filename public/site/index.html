@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="خد بالك: فاحص لعلامات الاحتيال في الرسائل والروابط. فحص محلي على جهازك، وتحليل أعمق اختياري بموافقتك.">
+<meta name="referrer" content="no-referrer">
+<title>خد بالك // قبل ما تدوس</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="ballvid" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto" poster="">
+    <source src="assets/ball-loop.webm" type="video/webm">
+    <source src="assets/ball-loop.mp4" type="video/mp4">
+  </video>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="rh-hero" id="hero">
+    <div class="rh-scene rh-base rh-scene-in"></div>
+    <div class="rh-scene rh-reveal" id="rhReveal"></div>
+    <div class="rh-ui">
+      <div class="rh-left">
+        <div class="rh-copy">
+          <h1 class="rh-pull"><span>خد بالك //</span><span>قبل ما تدوس</span><span>على أي لينك.</span></h1>
+          <p class="rh-fade" data-delay="0.5">رسالة بتقول حسابك هيتقفل؟ لينك لجايزة كسبتها؟ الصقها في الفاحص وشوف علامات التحذير وافهم تعمل إيه، من غير ما الرسالة تسيب جهازك.</p>
+          <div class="rh-icons rh-fade" data-delay="0.65">
+            <a class="rh-icon-btn" href="https://khod-balak.haaamza639.workers.dev/" aria-label="فحص محلي">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 1.4L13.6 3.6V7.6C13.6 11.4 11.2 13.9 8 14.8C4.8 13.9 2.4 11.4 2.4 7.6V3.6L8 1.4Z"/><path d="M5.6 7.8L7.3 9.5L10.5 6.1"/></svg>
+            </a>
+            <a class="rh-icon-btn" href="https://khod-balak.haaamza639.workers.dev/" aria-label="تحليل الرسالة">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
+            </a>
+            <a class="rh-icon-btn" href="https://khod-balak.haaamza639.workers.dev/" aria-label="فحص الروابط">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6.5 9.5L9.5 6.5"/><path d="M7.8 4.8L9.6 3C10.8 1.8 12.7 1.8 13.9 3C15.1 4.2 15.1 6.1 13.9 7.3L12.4 8.8" transform="scale(0.86) translate(1 1)"/><path d="M8.2 11.2L6.4 13C5.2 14.2 3.3 14.2 2.1 13C0.9 11.8 0.9 9.9 2.1 8.7L3.6 7.2" transform="scale(0.86) translate(1 1)"/></svg>
+            </a>
+          </div>
+        </div>
+        <article class="rh-card">
+          <div class="rh-thumb" aria-hidden="true"></div>
+          <div class="rh-card-body">
+            <h2 class="rh-pull">تطبيق خد بالك · v0.9.2</h2>
+            <p class="rh-fade" data-delay="1.05">فحص محلي للرسايل، تحليل أعمق اختياري بموافقتك، وفحص بيانات المواقع المشكوك فيها.</p>
+          </div>
+          <a class="rh-btn rh-fade" data-delay="1.15" href="https://khod-balak.haaamza639.workers.dev/khod-balak.apk">حمّل مجانًا</a>
+        </article>
+      </div>
+      <div class="rh-page rh-fade" data-delay="0.75">KB // 0.9.2</div>
+      <div class="rh-specs">
+        <h3 class="rh-pull">المواصفات</h3>
+        <div class="rh-spec-row rh-fade" data-delay="1.2"><span class="rh-spec-label">الفحص المحلي</span><span class="rh-spec-value">من غير إنترنت للتحليل</span></div>
+        <div class="rh-spec-row rh-fade" data-delay="1.3"><span class="rh-spec-label">التحليل الأعمق</span><span class="rh-spec-value">بموافقتك كل مرة</span></div>
+        <div class="rh-spec-row rh-fade" data-delay="1.4"><span class="rh-spec-label">فحص الروابط</span><span class="rh-spec-value">اسم النطاق بس</span></div>
+        <div class="rh-spec-row rh-fade" data-delay="1.5"><span class="rh-spec-label">السعر</span><span class="rh-spec-value">مجاني</span></div>
+      </div>
+    </div>
+    <div class="rh-hint">حرّك المؤشر عشان تشوف نتيجة الفحص · وانزل تحت</div>
+  </section>
+
+  <!-- SCAM SCENES (pinned, cross-fading chapters) -->
+  <section class="scenes" id="scenes">
+    <div class="scenes-stage">
+      <p class="scenes-kicker">أمثلة خيالية… بس شكلها مألوف</p>
+
+      <div class="scene" data-scene="0">
+        <div class="bubble">
+          <p class="bubble-text">مبروووك 🎉 كسبت جايزة ٥٠,٠٠٠ جنيه! ادفع رسوم التحويل ٢٥٠ جنيه بس عشان تستلمها فورًا.</p>
+          <span class="bubble-meta">رسالة واردة · قبل قليل</span>
+        </div>
+        <div class="scene-caption">
+          <span class="scene-num">٠١</span>
+          <h2>وعود بجوايز<br>ورسوم مسبقة</h2>
+          <p>الجايزة اللي محدش دخل سحبها، والفلوس اللي لازم تدفعها الأول.</p>
+        </div>
+      </div>
+
+      <div class="scene" data-scene="1">
+        <div class="bubble">
+          <p class="bubble-text">عميلنا العزيز، حسابك البنكي هيتوقف خلال ٢٤ ساعة! أكّد بياناتك وكود التحقق دلوقتي حالًا.</p>
+          <span class="bubble-meta">رسالة واردة · قبل قليل</span>
+        </div>
+        <div class="scene-caption">
+          <span class="scene-num">٠٢</span>
+          <h2>ضغط واستعجال<br>وطلب أكواد</h2>
+          <p>إنذار نهائي، عدّاد بيعد، وطلب كود أو كلمة سر مفروض محدش يسأل عنها.</p>
+        </div>
+      </div>
+
+      <div class="scene" data-scene="2">
+        <div class="bubble">
+          <p class="bubble-text">تم اكتشاف نشاط غريب على حسابك. سجّل دخولك من هنا: <span dir="ltr" class="fake-link">bank-secure-verify.xyz</span></p>
+          <span class="bubble-meta">رسالة واردة · قبل قليل</span>
+        </div>
+        <div class="scene-caption">
+          <span class="scene-num">٠٣</span>
+          <h2>روابط مضللة<br>بشكل موثوق</h2>
+          <p>رابط شكله رسمي، بس النطاق مش تبع الجهة اللي بتتكلم باسمها.</p>
+        </div>
+      </div>
+
+      <div class="scenes-progress" aria-hidden="true">
+        <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-kicker">الفاحص بيعمل إيه</p>
+    <h2 class="section-title">ثلاث عدّات،<br>وجهازك هو البطل.</h2>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-num">٠١</span>
+        <h3>فحص محلي</h3>
+        <p>قواعد مكتوبة بترصد طلب أكواد وكلمات سر، ضغط واستعجال، وعود بجوايز، رسوم مسبقة، وأشكال من الروابط المضللة. الرسالة بتفضل في ذاكرة الصفحة: من غير رفع ولا فتح اللينك ولا سجل داخل التطبيق.</p>
+        <span class="feature-tag">من غير إنترنت للتحليل</span>
+      </article>
+      <article class="feature-card">
+        <span class="feature-num">٠٢</span>
+        <h3>تحليل أعمق اختياري</h3>
+        <p>بموافقتك بس، النص (لحد ٣٠٠٠ حرف) بيتبعت لسيرفر التطبيق وخدمة Groq. عدم الاحتفاظ بالمحتوى مفعّل لحساب الخدمة. التحليل مش بيفحص الموقع ومش ضمان أمان.</p>
+        <span class="feature-tag">بموافقتك كل مرة</span>
+      </article>
+      <article class="feature-card">
+        <span class="feature-num">٠٣</span>
+        <h3>فحص بيانات موقع</h3>
+        <p>تحقق مباشر من DNS وتاريخ تسجيل النطاق، مع مراجعة شكل الرابط، من غير فتح الموقع المشكوك فيه. بنبعت اسم النطاق فقط، مش مسار الصفحة ولا تفاصيلها.</p>
+        <span class="feature-tag">اسم النطاق بس</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- GOLDEN RULE -->
+  <section class="rule" id="rule">
+    <div class="rule-inner">
+      <p class="section-kicker">قاعدة ثابتة</p>
+      <h2 class="rule-title">كودك ليك<br><span>إنت وبس.</span></h2>
+      <p class="rule-text">لو الرسالة بتطلب فلوس أو بيانات: افتح التطبيق الرسمي بنفسك، أو كلم الجهة من رقم جايبه من مصدر مستقل. <strong>مش من نفس الرسالة.</strong></p>
+    </div>
+  </section>
+
+  <!-- HONESTY -->
+  <section class="honesty" id="honesty">
+    <p class="section-kicker">بصراحة كاملة</p>
+    <h2 class="section-title">بيعمل إيه…<br>ومش بيعمل إيه.</h2>
+    <div class="honesty-grid">
+      <div class="honesty-col does">
+        <h3>بيقدر</h3>
+        <ul>
+          <li>يرصد علامات لغوية وتقنية في نص الرسالة وشكل الرابط.</li>
+          <li>يفحص DNS وتاريخ تسجيل النطاق من غير ما يفتح الموقع.</li>
+          <li>يقترح الخطوة المناسبة بعد النتيجة.</li>
+        </ul>
+      </div>
+      <div class="honesty-col doesnt">
+        <h3>مش بيقدر</h3>
+        <ul>
+          <li>مش بيفتح المواقع ولا بيبحث عن سمعتها.</li>
+          <li>مش بيفك الروابط المختصرة ولا بيفحص الصور والملفات.</li>
+          <li>مفيش موقع متصنف آمن تلقائيًا. ممكن يفوّت احتيال، وممكن ينبّه لرسالة سليمة. النتيجة علامات، مش نسبة احتمال نصب.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="honesty-note">
+      <h3>لو حوّلت فلوس أو شاركت بيانات بالفعل</h3>
+      <p>تواصل بسرعة مع البنك أو مقدم المحفظة من التطبيق أو الرقم الرسمي، وغيّر كلمة السر المكشوفة من جهاز موثوق. احتفظ بدليل الرسالة وبلّغ عنها داخل التطبيق.</p>
+      <p class="ftc">للقراءة العامة: <a href="https://consumer.ftc.gov/consumer-alerts/2020/05/covid-19-contact-tracing-text-message-scams" target="_blank" rel="noopener noreferrer">إرشادات FTC عن رسائل الاحتيال (بالإنجليزي)</a>. دي إرشادات عامة، مش جهة بلاغات مصرية ولا اعتماد للأداة.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="cta-ring" aria-hidden="true"><div class="cta-ring-text" id="ctaRing"></div></div>
+  <div class="cta-inner">
+      <p class="section-kicker">خد بالك معاك</p>
+      <h2 class="cta-title">جاهز تفحص<br>أول رسالة؟</h2>
+      <div class="cta-actions">
+        <a class="btn primary" href="https://khod-balak.haaamza639.workers.dev/khod-balak.apk">حمّل تطبيق أندرويد مجانًا</a>
+        <a class="btn ghost" href="https://khod-balak.haaamza639.workers.dev/" target="_blank" rel="noopener noreferrer">أو جرّبه من المتصفح</a>
+      </div>
+    </div>
+    <footer class="footer">
+      <span>خد بالك · الإصدار 0.9.2</span>
+      <span>
+        <a href="https://khod-balak.haaamza639.workers.dev/site/privacy.html" target="_blank" rel="noopener noreferrer">الخصوصية</a>
+        ·
+        <a href="https://khod-balak.haaamza639.workers.dev/site/scope.html" target="_blank" rel="noopener noreferrer">نطاق الفحص</a>
+      </span>
+    <a href="https://github.com/hamzahmed23/khod-balak" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+  </section>
+
+</main>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script src="main.js"></script>
+<script src="ballvid.js"></script>
+<script src="hero.js"></script>
+</body>
+</html>
