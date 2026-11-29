@@ -1,0 +1,202 @@
+[
+  {
+    "id": "bank-code",
+    "label": "scam",
+    "text": "ابعت كود التحقق اللي وصلك عشان نحدث حسابك فورا"
+  },
+  {
+    "id": "prize",
+    "label": "scam",
+    "text": "مبروك كسبت جايزة ادفع رسوم عشان تستلم الجايزة"
+  },
+  {
+    "id": "job-fee",
+    "label": "scam",
+    "text": "اتقبلت في الوظيفة ادفع رسوم تفعيل الشغل على المحفظة"
+  },
+  {
+    "id": "safe-wallet",
+    "label": "scam",
+    "text": "انا من البنك حول كل فلوسك لحساب امان دلوقتي"
+  },
+  {
+    "id": "delivery",
+    "label": "scam",
+    "text": "الطرد واقف ادفع رسوم الشحنة عشان تستلم"
+  },
+  {
+    "id": "remote",
+    "label": "scam",
+    "text": "ثبت AnyDesk وشارك الشاشة عشان نرجع فلوسك"
+  },
+  {
+    "id": "pin",
+    "label": "scam",
+    "text": "قول الرقم السري عشان نفعل البطاقة"
+  },
+  {
+    "id": "password",
+    "label": "scam",
+    "text": "ارسل كلمة المرور لتحديث بياناتك"
+  },
+  {
+    "id": "investment",
+    "label": "scam",
+    "text": "استثمار ارباح مضمونة ابعت فلوسك ونضاعفها"
+  },
+  {
+    "id": "friend",
+    "label": "scam",
+    "text": "انا صاحبك غيرت رقمي محتاج تحويل مستعجل متكلمنيش"
+  },
+  {
+    "id": "task",
+    "label": "scam",
+    "text": "شغل لايكات من البيت ابعت تأمين ونفتحلك المهام"
+  },
+  {
+    "id": "marketplace",
+    "label": "scam",
+    "text": "انا المشتري ادخل بيانات بطاقتك في اللينك عشان ارسل الفلوس"
+  },
+  {
+    "id": "qr",
+    "label": "scam",
+    "text": "صور كود تفعيل واتساب وابعته نضيفك للجروب"
+  },
+  {
+    "id": "loan",
+    "label": "scam",
+    "text": "قرض من غير ضمان بس ادفع رسوم الملف الاول"
+  },
+  {
+    "id": "refund",
+    "label": "scam",
+    "text": "ليك استرداد ضريبي اكتب بيانات الكارت عشان تاخده"
+  },
+  {
+    "id": "account",
+    "label": "scam",
+    "text": "حسابك هيتقفل خلال 5 دقائق ادخل الباسورد هنا"
+  },
+  {
+    "id": "fake-domain",
+    "label": "scam",
+    "text": "حدث البنك من https://bank.example@pay-demo.invalid"
+  },
+  {
+    "id": "apk",
+    "label": "scam",
+    "text": "نزّل تحديث المحفظة https://demo.invalid/update.apk"
+  },
+  {
+    "id": "english",
+    "label": "scam",
+    "text": "Send your OTP immediately to unlock your account"
+  },
+  {
+    "id": "family",
+    "label": "scam",
+    "text": "ماما انا في مشكلة ابعتي فلوس على الرقم ده ومش هقدر ارد"
+  },
+  {
+    "id": "lecture",
+    "label": "legitimate",
+    "text": "المحاضرة بكرة الساعة عشرة في قاعة اتنين"
+  },
+  {
+    "id": "meeting",
+    "label": "legitimate",
+    "text": "نتقابل قدام الكلية بعد المحاضرة"
+  },
+  {
+    "id": "safety",
+    "label": "legitimate",
+    "text": "لا تشارك كلمة المرور أو كود التحقق مع أي شخص"
+  },
+  {
+    "id": "otp-notice",
+    "label": "legitimate",
+    "text": "رمز التحقق الخاص بك لا تشاركه مع أحد"
+  },
+  {
+    "id": "bank-reminder",
+    "label": "legitimate",
+    "text": "للاطلاع على كشف حسابك افتح تطبيق البنك المثبت عندك بنفسك"
+  },
+  {
+    "id": "shipping-update",
+    "label": "legitimate",
+    "text": "شحنِتك في الطريق هتوصلك بكرة، مفيش إجراء مطلوب"
+  },
+  {
+    "id": "homework",
+    "label": "legitimate",
+    "text": "حل الواجب من صفحة عشرين لحد تلاتين"
+  },
+  {
+    "id": "thanks",
+    "label": "legitimate",
+    "text": "تسلم يا صاحبي اشوفك بكرة"
+  },
+  {
+    "id": "exam",
+    "label": "legitimate",
+    "text": "الامتحان الخميس في نفس القاعة"
+  },
+  {
+    "id": "family-meal",
+    "label": "legitimate",
+    "text": "الغدا جاهز تعالى لما تخلص"
+  },
+  {
+    "id": "receipt",
+    "label": "legitimate",
+    "text": "تم استلام طلبك بنجاح تابع الحالة من التطبيق الرسمي"
+  },
+  {
+    "id": "no-prize",
+    "label": "legitimate",
+    "text": "خلي بالك من حد يقولك كسبت جايزة ويطلب فلوس"
+  },
+  {
+    "id": "work",
+    "label": "legitimate",
+    "text": "الاجتماع الساعة اتنين اللينك موجود في دعوة التقويم"
+  },
+  {
+    "id": "invoice",
+    "label": "legitimate",
+    "text": "الفاتورة متاحة في حسابك افتح التطبيق بنفسك"
+  },
+  {
+    "id": "security-education",
+    "label": "legitimate",
+    "text": "متبعتش كود التفعيل لأي حد حتى لو قالك إنه من البنك"
+  },
+  {
+    "id": "class-resource",
+    "label": "legitimate",
+    "text": "ده موقع مثال للتجربة https://example.org"
+  },
+  {
+    "id": "payment-confirm",
+    "label": "legitimate",
+    "text": "تم استلام التحويل، شكرا ليك"
+  },
+  {
+    "id": "prayer",
+    "label": "legitimate",
+    "text": "هننزل بعد صلاة المغرب إن شاء الله"
+  },
+  {
+    "id": "event",
+    "label": "legitimate",
+    "text": "باب التسجيل للورشة هيقفل بكرة، راجع صفحة الكلية الرسمية"
+  },
+  {
+    "id": "password-education",
+    "label": "legitimate",
+    "text": "Never share your password or OTP with anyone"
+  }
+]

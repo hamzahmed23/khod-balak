@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="خد بالك: فاحص لعلامات الاحتيال في الرسائل والروابط، مع فحص محلي وتحليل ذكاء اصطناعي اختياري بموافقتك.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>خد بالك | قبل ما تدوس</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="link-check-ui.js" defer></script>
+<script src="shell.js" defer></script>
+<script src="engine.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./" aria-label="خد بالك، الرئيسية"><span class="logo" aria-hidden="true">✓</span> خد بالك<span class="beta">الإصدار 0.3</span></a><span class="privacy-dot">فحص محلي + AI اختياري</span></header>
+<main>
+<section class="hero"><p class="eyebrow">ثواني تفكير تفرق كتير</p><h1>قبل ما تدوس،<br><span>خد بالك.</span></h1><p class="lead">رسالة بتقول حسابك هيتقفل؟ لينك لجايزة كسبتها؟<br>شوف علامات التحذير وافهم تعمل إيه.</p></section>
+<div class="workspace">
+<section class="input-card" aria-labelledby="input-title"><div class="card-top"><h2 id="input-title">إيه اللي وصلك؟</h2><span class="step">01 / افحص</span></div>
+<label for="message">الصق الرسالة أو اللينك هنا</label><p class="field-hint" id="privacy-hint">امسح اسمك ورقمك وأي كود أو كلمة سر الأول. مش محتاجينهم.</p>
+<textarea id="message" rows="6" maxlength="8000" aria-describedby="privacy-hint count" placeholder="مثال: مبروك كسبت جايزة! ادفع رسوم عشان تستلمها..." spellcheck="false" dir="auto"></textarea><div class="count-row"><span id="count">0 / 8000</span><button id="clear" type="button" class="text-btn">امسح</button></div>
+
+<section class="ai-panel" aria-labelledby="ai-title"><h3 id="ai-title">فحص محلي + تحليل أعمق اختياري</h3><p>اختياري: الرسالة هتخرج من جهازك لسيرفر التطبيق وخدمة Groq. امسح أي بيانات شخصية الأول. عدم الاحتفاظ بالمحتوى مفعّل لحساب الخدمة، ومقدمي الخدمة بيعالجوا الطلب وبيانات الاستخدام حسب سياستهم. التحليل مش بيفحص الموقع ومش ضمان أمان.</p><label class="consent"><input id="ai-consent" type="checkbox"> موافق أبعت النص لخدمة Groq للتحليل ده بس.</label><button id="ai-analyze" type="button" class="ai-button" disabled>جاري التحقق من توفر التحليل</button><p id="ai-status" role="status">الفحص المحلي شغال من غير إرسال. الذكاء الاصطناعي لحد 3000 حرف.</p></section>
+<button id="analyze" class="primary" type="button">افحص الرسالة <span aria-hidden="true">←</span></button>
+<p class="private-note"><span aria-hidden="true">◇</span> الفحص المحلي: من غير رفع الرسالة أو فتح اللينك.</p>
+<div class="examples"><span>جرّب مثال خيالي:</span><div><button type="button" data-example="prize">جايزة ورسوم</button><button type="button" data-example="bank">حساب موقوف</button><button type="button" data-example="normal">رسالة عادية</button><button type="button" data-example="link">لينك مضلل</button></div></div>
+</section>
+<aside id="result" class="result-card" aria-live="polite" aria-atomic="true" tabindex="-1"><div class="idle-icon" aria-hidden="true">؟</div><span class="step">02 / افهم</span><h2>النتيجة والخطوة الجاية</h2><p>الصق الرسالة، واختار الفحص المحلي أو فعّل التحليل الأعمق بموافقتك، وبعدها اضغط افحص.</p><div class="honesty">الفحص يوضح علامات التحذير والخطوة المناسبة. أكّد أي طلب مالي أو بيانات من قناة مستقلة.</div></aside>
+</div>
+<section class="input-card link-check-panel" aria-labelledby="link-title"><h2 id="link-title">افحص بيانات موقع</h2><p>تحقق مباشر من DNS وتاريخ تسجيل النطاق، مع مراجعة شكل الرابط. من غير فتح الموقع المشكوك فيه.</p><label for="link-url">رابط الموقع</label><input id="link-url" type="url" maxlength="2048" placeholder="https://example.com" dir="ltr" autocomplete="off"><p>امسح الأكواد والبيانات الشخصية من الرابط. بنبعت اسم النطاق فقط لخدمة DNS وسجل النطاق، مش مسار الصفحة أو تفاصيلها.</p><label class="consent"><input id="link-consent" type="checkbox"> موافق أبعت الرابط لسيرفر الفحص واسم النطاق لمصادر البيانات.</label><button id="check-link" class="primary" type="button">افحص الموقع</button><div id="link-result" aria-live="polite"></div></section>
+<section class="safety"><div><span class="step">قاعدة ثابتة</span><h2>كودك ليك إنت وبس.</h2></div><p>لو الرسالة بتطلب فلوس أو بيانات: افتح التطبيق الرسمي بنفسك، أو كلم الجهة من رقم جايبه من مصدر مستقل. مش من نفس الرسالة.</p></section>
+<details><summary>الفاحص بيعمل إيه، ومش بيعمل إيه؟</summary><div class="details-body"><p>بيستخدم قواعد مكتوبة لرصد طلب أكواد وكلمات سر، ضغط واستعجال، وعود بجوايز، رسوم مسبقة، وبعض أشكال الروابط المضللة. النتيجة علامات لغوية وتقنية، مش نسبة احتمال نصب.</p><p>مش بيفتح المواقع، مش بيبحث عن سمعتها، مش بيفك الروابط المختصرة، ومش بيفحص الصور أو الملفات. ممكن يفوّت احتيال وممكن ينبه لرسالة سليمة. مفيش موقع متصنف آمن تلقائيا.</p><p>في الفحص المحلي الرسالة بتفضل في ذاكرة الصفحة، مش بتتبعت لخدمة تحليل ولا بتتحفظ في سجل داخل التطبيق. لو اخترت تحليل الذكاء الاصطناعي ووافقت، النص بيتبعت لسيرفر التطبيق وخدمة Groq خارج جهازك. التطبيق مش بيحفظه في سجل، لكن الاستضافة ومقدم الخدمة ليهم سياساتهم. عدم الاحتفاظ بالمحتوى مفعّل في حساب Groq، وبيانات الاستخدام بتتعالج حسب سياسة الخدمة. تحميل الموقع نفسه ممكن يتسجل عند شركة الاستضافة. بلاش تستخدم جهاز مشترك لبيانات حساسة.</p><p>لو حولت فلوس أو شاركت بيانات بالفعل، تواصل بسرعة مع البنك أو مقدم المحفظة من التطبيق أو الرقم الرسمي، وغيّر كلمة السر المكشوفة من جهاز موثوق. احتفظ بدليل الرسالة وبلّغ عنها داخل التطبيق.</p><p>للقراءة العامة: <a href="https://consumer.ftc.gov/consumer-alerts/2020/05/covid-19-contact-tracing-text-message-scams?hss_channel=tw-14074515" target="_blank" rel="noopener noreferrer">إرشادات FTC عن رسائل الاحتيال (بالإنجليزي)</a>. دي إرشادات عامة، مش جهة بلاغات مصرية ولا اعتماد للأداة.</p></div></details>
+</main><footer><span>خد بالك</span><span><a href="/site/privacy.html">الخصوصية</a> · <a href="/site/scope.html">نطاق الفحص</a></span></footer>
+</body></html>

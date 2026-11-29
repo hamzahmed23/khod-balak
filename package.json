@@ -1,0 +1,13 @@
+{
+  "name": "khod-balak",
+  "version": "0.8.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test engine.test.cjs server/*.test.mjs",
+    "dev": "wrangler dev",
+    "check": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}

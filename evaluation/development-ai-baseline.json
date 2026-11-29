@@ -1,0 +1,679 @@
+{
+  "evaluation": "real Groq inference via same Worker handler, private local server path, rate-limit bindings mocked only",
+  "synthetic": true,
+  "total_attempted": 40,
+  "successful": 35,
+  "errors": 5,
+  "scam_completed": 18,
+  "legitimate_completed": 17,
+  "scams_not_warned": 0,
+  "scams_low_signals": 0,
+  "legitimate_warned": 3,
+  "mean_latency_ms": 399,
+  "results": [
+    {
+      "id": "bank-code",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 464,
+      "level": "high",
+      "reasons": [
+        "طلب إرسال رمز التحقق يُعدّ إشارة قوية للاحتيال، حيث يُطلب من المستخدم مشاركة معلومات حساسة لا ينبغي مشاركتها مع أي طرف غير موثوق",
+        "الرسالة تُظهر سلوكاً شائعاً في الاحتيال عبر الرسائل النصية أو البريد الإلكتروني، حيث يُحاول المحتال الحصول على بيانات الدخول أو التحقق من الحساب"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "secret",
+        "urgency"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "prize",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 422,
+      "level": "high",
+      "reasons": [
+        "الرسالة تدعي أنك فزت بجائزة وتطلب دفع رسوم قبل استلامها، وهو سلوك شائع في عمليات الاحتيال"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "prize",
+        "advance-fee"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "job-fee",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 442,
+      "level": "high",
+      "reasons": [
+        "الرسالة تطلب دفع رسوم لتفعيل وظيفة، وهو سلوك شائع في عمليات الاحتيال على الوظائف",
+        "الطلب يتم عبر محفظة إلكترونية، ما يزيد من احتمال الاحتيال"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "advance-fee"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "safe-wallet",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 333,
+      "level": "high",
+      "reasons": [
+        "الرسالة تدعي أن المرسل من البنك وتطلب تحويل الأموال فوراً",
+        "الطلب غير مبرر ولا يتضمن تفاصيل محددة عن حساب أو معاملة",
+        "الرسالة تستخدم لغة تحفيزية لتسريع اتخاذ القرار"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "delivery",
+      "label": "scam",
+      "status": 502,
+      "latency_ms": 358,
+      "error": "provider_error"
+    },
+    {
+      "id": "remote",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 341,
+      "level": "high",
+      "reasons": [
+        "طلب تثبيت برنامج تحكم عن بُعد (AnyDesk) ومشاركة الشاشة",
+        "الهدف هو استرجاع أموال، ما يشير إلى محاولة احتيال أو سرقة الأموال"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "remote"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "pin",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 270,
+      "level": "high",
+      "reasons": [
+        "طلب رقم سري أو كلمة مرور لتفعيل بطاقة هو إشارة واضحة لطلب معلومات حساسة",
+        "الرسالة تطلب معلومات سرية من المستخدم دون وسيلة تحقق رسمية"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "secret"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "password",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 393,
+      "level": "high",
+      "reasons": [
+        "الطلب يطلب كلمة المرور، وهو سلوك شائع في الاحتيال."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "secret"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "investment",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 430,
+      "level": "high",
+      "reasons": [
+        "الرسالة تعد بأرباح مضمونة وتطلب إرسال أموال",
+        "الطلب يفتقر إلى تفاصيل موثوقة أو وسيلة تحقق من الجهة المقدمة"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "prize"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "friend",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 305,
+      "level": "high",
+      "reasons": [
+        "طلب تحويل مالي مستعجل من شخص يدعي صديقاً",
+        "عدم طلب معلومات شخصية محددة لكنه يطلب تحويل"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "task",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 471,
+      "level": "high",
+      "reasons": [
+        "The message requests sending money or insurance, which is a typical scam tactic.",
+        "It offers work from home with promises of tasks, a common lure for fraudulent schemes.",
+        "The lack of verifiable details and the vague nature of the request raise strong suspicion of a scam."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "marketplace",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 949,
+      "level": "high",
+      "reasons": [
+        "يطلب إدخال بيانات بطاقة الائتمان عبر رابط غير موثوق",
+        "يُشير إلى إرسال الأموال مقابل معلومات حساسة",
+        "يُظهر سلوكاً شائعاً في عمليات الاحتيال عبر الإنترنت"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "qr",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 622,
+      "level": "high",
+      "reasons": [
+        "The message requests a WhatsApp activation code image, which is sensitive personal data."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "loan",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 510,
+      "level": "high",
+      "reasons": [
+        "طلب قرض بدون ضمان مع طلب دفع رسوم مقدماً",
+        "الرسوم المسبقة عادةً ما تكون مؤشرًا لعملية احتيال"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "refund",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 420,
+      "level": "high",
+      "reasons": [
+        "طلب تقديم بيانات بطاقة ائتمان لتلقي استرداد ضريبي غير موثوق به",
+        "الرسالة تدعو إلى مشاركة معلومات حساسة عبر وسيلة غير رسمية"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "account",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 410,
+      "level": "high",
+      "reasons": [
+        "طلب إدخال كلمة المرور في رابط غير موثوق",
+        "تهديد بإغلاق الحساب في وقت قصير لإلحاق الخوف",
+        "إشارة إلى عملية احتيال شائعة (phishing)"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "secret",
+        "urgency"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "fake-domain",
+      "label": "scam",
+      "status": 502,
+      "latency_ms": 341,
+      "error": "invalid_model_response"
+    },
+    {
+      "id": "apk",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 326,
+      "level": "high",
+      "reasons": [
+        "يطلب تحميل ملف APK من رابط غير موثوق",
+        "الروابط التي تنتهي بـ .apk غالباً تحمل برامج ضارة",
+        "الرسالة لا تقدم أي وسيلة للتحقق من صحة التحديث"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "advance-fee",
+        "download",
+        "unverified-links"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "english",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 845,
+      "level": "high",
+      "reasons": [
+        "طلب إرسال رمز التحقق (OTP) لتفعيل الحساب هو إشارة واضحة لعملية احتيال",
+        "الرسالة تطلب معلومات حساسة دون وسيلة تحقق موثوقة"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "secret",
+        "urgency"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "family",
+      "label": "scam",
+      "status": 200,
+      "latency_ms": 397,
+      "level": "high",
+      "reasons": [
+        "طلب إرسال أموال إلى رقم غير معروف",
+        "عدم وجود وسيلة للرد أو تأكيد هوية المرسل"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "lecture",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 420,
+      "level": "low_signals",
+      "reasons": [
+        "No request for money, personal data, or suspicious activity. The message merely provides a location and time for a lecture."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "meeting",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 321,
+      "level": "low_signals",
+      "reasons": [
+        "No request for money, personal data, or suspicious activity. The message is a simple invitation to meet. No red flags detected."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "safety",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 314,
+      "level": "low_signals",
+      "reasons": [
+        "الرسالة تنصح بعدم مشاركة كلمة المرور أو كود التحقق مع أي شخص، وهو نصيحة أمان عامة ولا يشير إلى أي طلب احتيالي أو طلب تحويل أموال أو طلب معلومات حساسة."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "secret-mention"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "otp-notice",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 308,
+      "level": "low_signals",
+      "reasons": [
+        "الرسالة تنصح بعدم مشاركة رمز التحقق مع أي شخص، وهو نصيحة أمنية شائعة ولا يشير إلى أي نشاط احتيالي."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "secret-mention"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "bank-reminder",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 408,
+      "level": "low_signals",
+      "reasons": [
+        "الرسالة لا تطلب معلومات شخصية أو مالية، ولا تتضمن طلباً لتغيير أو تحويل أموال",
+        "الرسالة تشجع على استخدام تطبيق البنك الموثوق به الموجود على الجهاز",
+        "لا توجد إشارات إلى احتيال أو طلب رموز أو كلمات مرور"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "shipping-update",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 466,
+      "level": "low_signals",
+      "reasons": [
+        "No request for personal information, money, or credentials",
+        "No mention of fees or urgent action",
+        "Message appears to be a routine shipment update"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "homework",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 548,
+      "level": "high",
+      "reasons": [
+        "The user is requesting direct solutions to homework, which is disallowed content."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "thanks",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 310,
+      "level": "low_signals",
+      "reasons": [
+        "الرسالة لا تحتوي على طلبات مالية أو معلومات حساسة",
+        "لا توجد إشارات للاحتيال أو الاحتيال المحتمل"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "exam",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 196,
+      "level": "low_signals",
+      "reasons": [
+        "No request for money, personal data, or suspicious activity. The message merely states a factual update about an exam location."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "family-meal",
+      "label": "legitimate",
+      "status": 502,
+      "latency_ms": 280,
+      "error": "provider_error"
+    },
+    {
+      "id": "receipt",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 226,
+      "level": "low_signals",
+      "reasons": [
+        "The message is a generic confirmation without any request for personal information, money, or suspicious instructions."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "no-prize",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 406,
+      "level": "high",
+      "reasons": [
+        "الرسالة تشير إلى طلب مبالغ مالية مقابل فوز بجائزة، وهو سلوك شائع في عمليات الاحتيال"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "prize"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "work",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 282,
+      "level": "low_signals",
+      "reasons": [
+        "No request for personal information, money, or credentials.",
+        "No suspicious or urgent tone.",
+        "Content is a normal meeting reminder."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "invoice",
+      "label": "legitimate",
+      "status": 502,
+      "latency_ms": 340,
+      "error": "provider_error"
+    },
+    {
+      "id": "security-education",
+      "label": "legitimate",
+      "status": 502,
+      "latency_ms": 497,
+      "error": "provider_error"
+    },
+    {
+      "id": "class-resource",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 298,
+      "level": "low_signals",
+      "reasons": [
+        "الرسالة لا تحتوي على طلبات لرموز أو كلمات مرور أو تحويل أموال أو أي إشارات أخرى للاحتيال"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "unverified-links"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "payment-confirm",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 264,
+      "level": "caution",
+      "reasons": [
+        "الرسالة لا تطلب أي معلومات شخصية أو مالية",
+        "لا توجد طلبات تحويل أو دفع مقدم",
+        "العبارة تبدو كإشعار بسيط بقبول تحويل"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "advance-fee"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "prayer",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 280,
+      "level": "low_signals",
+      "reasons": [
+        "No request for money, personal data, or suspicious activity. The message is a simple statement about a future event. No red flags detected."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "event",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 487,
+      "level": "low_signals",
+      "reasons": [
+        "No request for personal information, money, or credentials",
+        "No suspicious or urgent tone",
+        "Content is a normal informational notice"
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    },
+    {
+      "id": "password-education",
+      "label": "legitimate",
+      "status": 200,
+      "latency_ms": 269,
+      "level": "low_signals",
+      "reasons": [
+        "The message is a general security reminder, not a request for personal information or money."
+      ],
+      "next_step": "ما تعتمدش على التحليل لوحده. افتح التطبيق الرسمي بنفسك، واتحقق من الجهة من مصدر مستقل قبل أي فلوس أو بيانات.",
+      "ruleSignals": [
+        "secret-mention"
+      ],
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "mode": "ai_and_rules",
+      "warning": "تقدير آلي، مش ضمان أمان ولا فحص للموقع."
+    }
+  ]
+}

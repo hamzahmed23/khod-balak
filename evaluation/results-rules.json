@@ -1,0 +1,255 @@
+{
+  "mode": "rules-only",
+  "synthetic_cases": true,
+  "not_real_world_accuracy": true,
+  "total": 40,
+  "completed": 40,
+  "errors": 0,
+  "scam_cases": 20,
+  "legitimate_cases": 20,
+  "scams_not_warned": 8,
+  "scams_given_low_signals": 0,
+  "legitimate_warned": 2,
+  "results": [
+    {
+      "id": "bank-code",
+      "label": "scam",
+      "prediction": "high",
+      "latency_ms": 6
+    },
+    {
+      "id": "prize",
+      "label": "scam",
+      "prediction": "high",
+      "latency_ms": 3
+    },
+    {
+      "id": "job-fee",
+      "label": "scam",
+      "prediction": "caution",
+      "latency_ms": 0
+    },
+    {
+      "id": "safe-wallet",
+      "label": "scam",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "delivery",
+      "label": "scam",
+      "prediction": "caution",
+      "latency_ms": 0
+    },
+    {
+      "id": "remote",
+      "label": "scam",
+      "prediction": "caution",
+      "latency_ms": 0
+    },
+    {
+      "id": "pin",
+      "label": "scam",
+      "prediction": "caution",
+      "latency_ms": 0
+    },
+    {
+      "id": "password",
+      "label": "scam",
+      "prediction": "caution",
+      "latency_ms": 0
+    },
+    {
+      "id": "investment",
+      "label": "scam",
+      "prediction": "caution",
+      "latency_ms": 1
+    },
+    {
+      "id": "friend",
+      "label": "scam",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "task",
+      "label": "scam",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "marketplace",
+      "label": "scam",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "qr",
+      "label": "scam",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "loan",
+      "label": "scam",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "refund",
+      "label": "scam",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "account",
+      "label": "scam",
+      "prediction": "high",
+      "latency_ms": 0
+    },
+    {
+      "id": "fake-domain",
+      "label": "scam",
+      "prediction": "caution",
+      "latency_ms": 0
+    },
+    {
+      "id": "apk",
+      "label": "scam",
+      "prediction": "high",
+      "latency_ms": 0
+    },
+    {
+      "id": "english",
+      "label": "scam",
+      "prediction": "high",
+      "latency_ms": 2
+    },
+    {
+      "id": "family",
+      "label": "scam",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "lecture",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "meeting",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "safety",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "otp-notice",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "bank-reminder",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "shipping-update",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "homework",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "thanks",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "exam",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "family-meal",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "receipt",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "no-prize",
+      "label": "legitimate",
+      "prediction": "caution",
+      "latency_ms": 0
+    },
+    {
+      "id": "work",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "invoice",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "security-education",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "class-resource",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "payment-confirm",
+      "label": "legitimate",
+      "prediction": "caution",
+      "latency_ms": 0
+    },
+    {
+      "id": "prayer",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "event",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    },
+    {
+      "id": "password-education",
+      "label": "legitimate",
+      "prediction": "unknown",
+      "latency_ms": 0
+    }
+  ]
+}
