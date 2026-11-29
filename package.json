@@ -1,6 +1,6 @@
 {
   "name": "khod-balak",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "scripts": {
     "test": "node --test engine.test.cjs server/*.test.mjs",

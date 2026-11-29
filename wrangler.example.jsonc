@@ -9,7 +9,8 @@
   },
   "vars": {
     "AI_ENABLED": "false",
-    "PREVIEW_REQUIRED": "true"
+    "PREVIEW_REQUIRED": "false",
+    "DOWNLOADS_ENABLED": "false"
   },
   "observability": {
     "enabled": false

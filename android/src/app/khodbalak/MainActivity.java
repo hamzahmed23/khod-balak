@@ -8,10 +8,9 @@ import android.webkit.*;
 public class MainActivity extends Activity {
   static final String HOST = "your-app.example";
   static final String ROOT = "https://" + HOST + "/";
-  static final String ACCESS = ROOT;   // capability value injected at build time, never logged
   static final String LOCAL = "file:///android_asset/www/index.html";
   WebView w;
-  boolean inApp = false, fellBack = false;
+  boolean fellBack = false;
   static boolean isHost(Uri u) { return "https".equals(u.getScheme()) && HOST.equals(u.getHost()) && u.getPort() == -1; }
   static boolean isLocal(Uri u) { return u.toString().startsWith("file:///android_asset/www/"); }
   @Override protected void onCreate(Bundle b) {
@@ -44,14 +43,6 @@ public class MainActivity extends Activity {
         if (isHost(u) || isLocal(u) || "data".equals(u.getScheme())) return null;
         return new WebResourceResponse("text/plain", "utf-8", 403, "Blocked", null, new java.io.ByteArrayInputStream(new byte[0]));
       }
-      @Override public void onPageFinished(WebView v, String url) {
-        Uri u = Uri.parse(url);
-        if (isHost(u) && !inApp && u.getPath() != null && u.getPath().startsWith("/site")) {
-          inApp = true; v.loadUrl(ROOT);
-        } else if (isHost(u) && "/".equals(u.getPath())) {
-          v.clearHistory();
-        }
-      }
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
         if (r.isForMainFrame() && !fellBack && !isLocal(r.getUrl())) { fellBack = true; v.loadUrl(LOCAL); }
       }
@@ -60,7 +51,7 @@ public class MainActivity extends Activity {
       }
     });
     setContentView(w);
-    w.loadUrl(ACCESS);
+    w.loadUrl(ROOT);
   }
   @Override public void onBackPressed() { if (w.canGoBack()) w.goBack(); else super.onBackPressed(); }
 }

@@ -7,7 +7,7 @@
 - Input/body limits, timeout limits, reviewed output templates, exact evidence validation and no-store responses.
 - Fixed-source DNS/RDAP calls only. No request to the submitted host, no site-page scripts, no cookies, no redirect following. DNS rebinds of a submitted host cannot redirect the checker into an internal target because it never connects to that host.
 - D1 stores release/policy versions and time-bucket aggregate budget counters, not submitted text, URLs, outputs or visitor identifiers.
-- Access gate uses Secure/HttpOnly/SameSite=Lax host-only cookie. Lax supports first-open navigation from messaging links. Gate links are shareable capabilities, not identity authentication.
+- Public deployment needs no cookie; old private access paths return 404. The optional preview access gate uses Secure/HttpOnly/SameSite=Lax host-only cookie. Lax supports first-open navigation from messaging links. Gate links are shareable capabilities, not identity authentication.
 - Android shell disables debugging, cleartext, mixed content, third-party cookies, content access and JavaScript bridges, with exact-host request restrictions.
 
 ## Coverage and limits

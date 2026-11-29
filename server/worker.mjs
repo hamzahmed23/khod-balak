@@ -38,6 +38,8 @@ function json(data,status=200){return new Response(JSON.stringify(data),{status,
 async function limitedBody(request,max){if(Number(request.headers.get('content-length'))>max)throw Error('large');const reader=request.body?.getReader();if(!reader)throw Error('empty');let size=0,chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw Error('large');}chunks.push(value);}const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}return new TextDecoder().decode(bytes);}
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ if(env.PREVIEW_REQUIRED!=='true'&&url.pathname.startsWith('/access/'))return new Response('Not found',{status:404,headers:security});
+ if(url.pathname==='/khod-balak-preview.apk')return new Response('Not found',{status:404,headers:security});
  if(env.PREVIEW_REQUIRED==='true'){
  if(!env.PREVIEW_ACCESS_TOKEN)return new Response('Not found',{status:404,headers:security});
  const accessPath='/access/'+env.PREVIEW_ACCESS_TOKEN;
@@ -55,14 +57,14 @@ export default {async fetch(request,env){
  if(!env.DB)return json({available:false,status:'unavailable'},503);
  try{const row=await env.DB.prepare("SELECT version,platform,status,download_url,sha256 FROM releases WHERE platform='android' AND status='approved' ORDER BY version DESC LIMIT 1").first();
  if(!row)return json({available:false,status:'draft'});
- if(env.PREVIEW_REQUIRED!=='true'||row.download_url!=='/khod-balak-preview.apk'||!/^[a-f0-9]{64}$/.test(row.sha256||''))return json({available:false,status:'awaiting_release'});
- return json({available:true,status:'preview',version:row.version,platform:'android',download_url:row.download_url,sha256:row.sha256});
+ if(env.DOWNLOADS_ENABLED!=='true'||row.download_url!=='/khod-balak.apk'||!/^[a-f0-9]{64}$/.test(row.sha256||''))return json({available:false,status:'awaiting_release'});
+ return json({available:true,status:'released',version:row.version,platform:'android',download_url:row.download_url,sha256:row.sha256});
  }catch{return json({available:false,status:'unavailable'},503);}
  }
- if(url.pathname==='/api/status')return json({enabled:!!(env.GROQ_API_KEY&&env.RATE_LIMITER&&env.GLOBAL_LIMITER&&env.AI_ENABLED==='true'),provider:'Groq',model:'openai/gpt-oss-20b'});
+ if(url.pathname==='/api/status')return json({enabled:!!(env.GROQ_API_KEY&&env.RATE_LIMITER&&env.GLOBAL_LIMITER&&env.DB&&env.AI_ENABLED==='true'),provider:'Groq',model:'openai/gpt-oss-20b'});
  if(!url.pathname.startsWith('/api/')){
  const response=await env.ASSETS.fetch(request);const h=new Headers(response.headers);for(const [k,v] of Object.entries(security))h.set(k,v);h.set('Cache-Control','private, no-store');
- if(url.pathname.endsWith('.apk')){h.set('Content-Type','application/vnd.android.package-archive');h.set('Content-Disposition','attachment; filename=khod-balak-preview.apk');}
+ if(url.pathname.endsWith('.apk')){if(env.DOWNLOADS_ENABLED!=='true'||url.pathname!=='/khod-balak.apk')return new Response('Not found',{status:404,headers:security});h.set('Content-Type','application/vnd.android.package-archive');h.set('Content-Disposition','attachment; filename=khod-balak.apk');}
  return new Response(response.body,{status:response.status,headers:h});}
 
  if(url.pathname==='/api/check-link'){
@@ -87,8 +89,8 @@ export default {async fetch(request,env){
  let body;try{body=JSON.parse(await limitedBody(request,18000));}catch{return json({error:'invalid_body'},400);}
  if(body.consent!==true)return json({error:'consent_required'},400);
  if(typeof body.message!=='string'||!body.message.trim()||body.message.length>3000)return json({error:'length'},400);
- if(env.PREVIEW_REQUIRED==='true'){
  if(!env.DB)return json({error:'ai_unavailable'},503);
+ {
  try{const cutoff=new Date(Date.now()-7*86400000).toISOString().slice(0,10);await env.DB.prepare('DELETE FROM quota_buckets WHERE bucket<?').bind(cutoff).run();const day=new Date().toISOString().slice(0,10);const minute=new Date().toISOString().slice(0,16);const m=await env.DB.prepare("INSERT INTO quota_buckets(bucket,used) VALUES(?,1) ON CONFLICT(bucket) DO UPDATE SET used=used+1 WHERE used<20 RETURNING used").bind(minute).first();if(!m)return json({error:'rate_limit'},429);const q=await env.DB.prepare("INSERT INTO quota_buckets(bucket,used) VALUES(?,1) ON CONFLICT(bucket) DO UPDATE SET used=used+1 WHERE used<100 RETURNING used").bind(day).first();if(!q)return json({error:'provider_quota'},429);}catch{return json({error:'ai_unavailable'},503);}
  }
 

@@ -1,19 +1,20 @@
 # Deployment
 
 1. Install Node 22+, run `npm ci` and `npm test`.
-2. Copy `wrangler.example.jsonc` to the ignored `wrangler.jsonc`. Choose your own account and D1 database. Replace the placeholder database ID, and allocate your own rate-limit namespace IDs.
-3. Initialize `server/schema.sql` locally and remotely using Wrangler. The seed release is a draft with no APK URL. Only enable a release after verifying the exact signed artifact and its SHA-256.
-4. Set `GROQ_API_KEY` and `PREVIEW_ACCESS_TOKEN` using Wrangler's secret command. Do not put their values in files committed to git. Keep AI off until rate limiting, quota counters and processing consent are tested.
-5. `PREVIEW_REQUIRED=true` gates every route. Visit `/access/` followed by your private access token to establish the access cookie. That link is a shareable capability, not identity-bound authentication. Do not include it in a public APK.
-6. `wrangler deploy --dry-run` checks packaging. A real deployment changes external state. Review data-provider terms, free limits, privacy copy, retention settings and current Android distribution requirements first.
-7. Test unauthorized access, consent, origin checks, source timeouts, budget exhaustion, downloads and an actual Android device. Disable or remove preview capabilities before public distribution, using a separate reviewed public-access design.
+2. Copy `wrangler.example.jsonc` to ignored `wrangler.jsonc`. Configure your own account, D1 database and rate-limit namespace IDs.
+3. Initialize `server/schema.sql` locally and remotely. The seed release is a draft with no APK URL.
+4. Add `GROQ_API_KEY` using Wrangler's secret command. Keep AI off until consent, rate limiting and D1 quota counters are tested. The strict shared AI budget is enforced regardless of preview/public mode and fails closed without D1.
+5. The example uses `PREVIEW_REQUIRED=false` and `DOWNLOADS_ENABLED=false`. To use a private preview, set `PREVIEW_REQUIRED=true` and add a `PREVIEW_ACCESS_TOKEN` server secret. Its `/access/` route establishes a Secure/HttpOnly/SameSite=Lax cookie. This is a shareable capability, not identity authentication. Never include a capability in a public APK.
+6. For public release, remove the preview secret, set `PREVIEW_REQUIRED=false` and verify that old access paths return 404 without setting a cookie. The old `/khod-balak-preview.apk` path is always denied. Stage a verified token-free APK as `public/khod-balak.apk`, store its version and SHA-256 in an approved release row, then enable `DOWNLOADS_ENABLED=true`. Both the download route and release metadata fail closed while downloads are disabled.
+7. Run `wrangler deploy --dry-run` before deployment. Review provider terms, free quotas, privacy copy, retention settings and current Android requirements. No paid fallback is included.
+8. Test anonymous access, consent, origin checks, source timeouts, budget exhaustion, exact download integrity and an Android device. Keep signing keys outside git.
 
 ## Layout
 
-- `public/`: app assets; `public/site/`: marketing/privacy/scope pages.
-- `server/worker.mjs`: gated routes, consent, D1 budgets, optional inference.
+- `public/`: app assets; `public/site/`: landing/privacy/scope pages.
+- `server/worker.mjs`: public/optional-preview routes, consent, strict budgets, optional inference.
 - `server/link-check.mjs`: DNS/RDAP/URL signals, fixed-source fetches only.
 - `server/schema.sql`: release metadata and aggregate quota counters.
-- `android/`: configurable Android shell and offline assets, no signing material.
+- `android/`: configurable shell and offline assets, no signing material.
 
-The repository has no connection to the author's private deployment. The example is fail-closed until configured. No paid upgrade, retries or automatic fallback to another paid provider is included.
+The example has no credentials or account/database identifiers for the hosted service. Its AI and downloads remain disabled until configured. The hosted service still sends noindex headers; public access does not promise search-engine indexing.
